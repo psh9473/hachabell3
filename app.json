@@ -1,0 +1,84 @@
+{
+  "expo": {
+    "name": "하차벨",
+    "slug": "hachabel",
+    "scheme": "hachabel",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.hachabel.arrival",
+      "infoPlist": {
+        "UIBackgroundModes": ["location", "audio"]
+      },
+      "entitlements": {
+        "com.apple.developer.usernotifications.time-sensitive": true
+      }
+    },
+    "android": {
+      "package": "app.hachabel.arrival",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "WAKE_LOCK"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#101418",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "backgroundColor": "#07090C"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#101418",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "하차벨이 목적지까지 남은 거리를 재려고 위치를 사용합니다. Hachabel measures how far you are from your stop.",
+          "locationAlwaysAndWhenInUsePermission": "화면이 꺼져 있어도 내릴 곳을 지나치지 않도록 하차벨이 백그라운드에서 위치를 확인합니다. Hachabel checks location in the background so the alarm can ring while your phone is locked.",
+          "locationAlwaysPermission": "화면이 꺼져 있어도 내릴 곳을 지나치지 않도록 하차벨이 백그라운드에서 위치를 확인합니다. Hachabel checks location in the background so the alarm can ring while your phone is locked.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#FFB020",
+          "sounds": ["./assets/sounds/alarm.wav"]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      "expo-localization",
+      "expo-font"
+    ]
+  }
+}
